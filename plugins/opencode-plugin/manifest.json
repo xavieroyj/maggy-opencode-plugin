@@ -1,0 +1,44 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "schema": 1,
+  "id": "@maggy/opencode-plugin",
+  "name": "OpenCode",
+  "version": "1.0.0",
+  "description": "Answer OpenCode permission requests from Maggy and see when a session finishes or fails.",
+  "author": "Maggy",
+  "icon": "code",
+  "minEngine": 2,
+  "permissions": {
+    "surfaces": ["card", "eyes"],
+    "ask": true
+  },
+  "source": {
+    "type": "push",
+    "routes": [
+      {
+        "when": {"$.hook_event_name": "permission.asked"},
+        "card": {
+          "icon": "info",
+          "title": "Allow {{$.permission}}?",
+          "body": "{{$.details}}",
+          "actions": [{"id": "allow", "label": "Allow"}, {"id": "deny", "label": "Deny"}],
+          "timeout": 50,
+          "key": "{{$.request_id}}"
+        },
+        "answers": {"allow": {"decision": "allow"}, "deny": {"decision": "deny"}}
+      },
+      {
+        "when": {"$.hook_event_name": "permission.replied"},
+        "dismiss": "{{$.request_id}}"
+      },
+      {
+        "when": {"$.hook_event_name": "session.execution.succeeded"},
+        "eyes": "happy"
+      },
+      {
+        "when": {"$.hook_event_name": "session.execution.failed"},
+        "eyes": "sad"
+      }
+    ]
+  }
+}

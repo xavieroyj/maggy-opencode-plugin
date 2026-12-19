@@ -1,0 +1,7 @@
+{
+  "hook_event_name": "permission.asked",
+  "session_id": "session-example",
+  "request_id": "request-example",
+  "permission": "bash",
+  "details": "bash\ngit status"
+}
